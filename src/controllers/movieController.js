@@ -64,6 +64,12 @@ export const create = async (req, res) => {
         // O genre é obrigatório
         if (!genre) return res.status(400).json({ error: 'O genre (genre) é obrigatório!' });
 
+        if (genre == 'terror' && rating > 8) {
+            return res.status(400).json({
+                error: 'O filme com o gênero terror não pode ter a nota maior que 8.',
+            });
+        }
+
         // só pode ser um dos seguintes gêneros
         if (
             genre === 'ação' ||
